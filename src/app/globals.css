@@ -68,6 +68,9 @@ nav.links a.on{color:var(--gold);background:var(--bg3)}
 .btn[disabled]{background:var(--bg3);color:var(--muted);border-color:var(--line);cursor:not-allowed}
 .linkbtn{background:none;border:0;color:var(--violet-text);font-weight:600;font-size:14px;cursor:pointer;padding:8px 0;min-height:40px}
 .linkbtn:hover{color:var(--ink)}
+/* "or" between the two ways to sign in */
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 svg.spark{width:14px;height:14px;fill:currentColor;flex:none}
 
