@@ -16,7 +16,7 @@ You must be 18 or over to have an account. Each person may have one account. You
 
 ### 3. Your account
 
-You sign in with your phone number and a one-time code. Keep your phone and codes to yourself: you're responsible for what happens on your account.
+You sign in with your email address and a one-time code, or with your Google account. Keep your email account and your codes to yourself: you're responsible for what happens on your account.
 
 Your handle must not pretend to be someone else, include another person's real name without their permission, or be abusive. We may change a handle that breaks this rule and will tell you if we do.
 

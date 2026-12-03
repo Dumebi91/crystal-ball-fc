@@ -2,7 +2,7 @@
 
 The free daily football game at [crystalballfc.com](https://www.crystalballfc.com): Know Ball, Call It, Poll of the Day, Cold Takes, leagues and the weekly crown.
 
-Built with Next.js (hosted on Vercel) and Supabase (database and phone logins). Fixtures and results come from API-Football.
+Built with Next.js (hosted on Vercel) and Supabase (database and sign-in by email code or Google). Fixtures and results come from API-Football.
 
 ## How it's put together
 
@@ -10,7 +10,7 @@ Built with Next.js (hosted on Vercel) and Supabase (database and phone logins). 
 - **Know Ball's clock is kept by the server.** It starts when a question is served and stops when it's answered. Reloading, pausing or changing the phone's time changes nothing. Each member gets their own question order, their own option order and different questions in the three swap slots.
 - **Call It locks at kick-off** in the database. Games are scored from the score at the end of normal time: 10 for the exact score, 3 for the right result. Corrected results are re-scored automatically; postponed games score nothing.
 - **A scheduled job** (`/api/cron/sync`, every 10 minutes) pulls fixtures and results, scores finished games, sets each matchweek's crowning time (noon WAT the day after its last game) and crowns the Oracle of the Week.
-- **Privacy:** phone numbers stay in Supabase's auth system and are never readable by the site. Members can download their data and delete their account from the Me page. Fonts are bundled, so nothing is sent to Google.
+- **Privacy:** email addresses stay in Supabase's auth system and are never readable by the site. Members can download their data and delete their account from the Me page. Fonts are bundled, so nothing goes to Google unless a member chooses Google sign-in.
 
 ## Tests
 
@@ -24,11 +24,25 @@ The tests run the real migrations in an in-memory Postgres with a controlled clo
 ## Going live: one-time setup
 
 1. **Supabase** (supabase.com): create a project in the EU (Frankfurt) region. In the SQL Editor, run each file in `supabase/migrations` in order, then `supabase/seed.sql`.
-2. **Phone logins (Termii):** codes are sent by our Send SMS hook (`/api/hooks/send-sms`), which checks Supabase's signature and passes the text to Termii on the DND route.
-   - Termii: create an account, register a sender ID (for example `CrystalBall`) and wait for approval, top up, and copy the API key and your base URL.
-   - Supabase → Authentication → Sign In / Providers → Phone: switch it on.
-   - Supabase → Authentication → Hooks → Send SMS: choose HTTPS, URL `https://www.crystalballfc.com/api/hooks/send-sms`, generate the secret.
-   - Vercel: add `SEND_SMS_HOOK_SECRET`, `TERMII_API_KEY`, `TERMII_SENDER_ID` and `TERMII_BASE_URL`, then redeploy.
+2. **Sign-in (email code and Google):** members sign in with a code sent to their email, or with Google. Both come back through `/auth/callback`.
+   - **Email sender:** Supabase's built-in mailer only sends 2 emails an hour, so connect your own. Create an account with an email service (Resend or Brevo both work), add `crystalballfc.com` as a sending domain and add the DNS records it gives you at Namecheap. Then Supabase → Authentication → Emails → SMTP Settings: switch on custom SMTP and paste the host, port, username and password, with sender `login@crystalballfc.com` and sender name `Crystal Ball FC`.
+   - **Email wording:** Supabase → Authentication → Emails → Templates. Paste the template below into both **Confirm signup** (a member's first email) and **Magic Link** (every email after that). Without `{{ .Token }}` the email carries a link but no code.
+   - **Code settings:** Supabase → Authentication → Sign In / Providers → Email: keep it on, set the code length to 6 and the code expiry to 600 seconds (10 minutes, to match the email).
+   - **Where sign-ins may return to:** Supabase → Authentication → URL Configuration: Site URL `https://www.crystalballfc.com`, and add `https://www.crystalballfc.com/**` to Redirect URLs.
+   - **Google:** in Google Cloud Console, set up the consent screen (app name Crystal Ball FC, support email, publish it so anyone can sign in), then create an OAuth client of type Web application. Authorised JavaScript origin: `https://www.crystalballfc.com`. Authorised redirect URI: `https://YOUR-PROJECT.supabase.co/auth/v1/callback`. Copy the client ID and secret into Supabase → Authentication → Sign In / Providers → Google and switch it on.
+   - **After it's connected:** put the email service's name in `emailProvider` in `src/content/legal.ts`, so the Privacy Policy names it.
+
+   Email template (subject: `Your Crystal Ball FC sign-in code`):
+
+   ```html
+   <h2>Your Crystal Ball FC sign-in code</h2>
+   <p style="font-size:28px;letter-spacing:4px"><strong>{{ .Token }}</strong></p>
+   <p>Enter this code on the sign-in page. It expires in 10 minutes. Do not share it with anyone.</p>
+   <p>On the same phone or computer you started on? <a href="{{ .ConfirmationURL }}">Sign in with one tap</a>.</p>
+   <p>If you didn't ask for this, you can ignore this email.</p>
+   ```
+
+   Phone numbers are only checked for prize winners, by hand, before a prize goes out. The old text-message login (`/api/hooks/send-sms`, Termii) is still in the code but switched off: nothing calls it unless phone sign-in is turned back on in Supabase. If it ever is, add the text provider back to the Privacy Policy first.
 3. **API-Football** (api-football.com): subscribe to a paid plan and copy the API key.
 4. **Vercel** (vercel.com): import this GitHub repository. Add the environment variables listed in `.env.example`, with real values. Set `CRON_SECRET` to a long random string.
 5. **Domain:** Vercel → Project → Domains → add `www.crystalballfc.com` and follow the DNS instructions at your domain registrar.

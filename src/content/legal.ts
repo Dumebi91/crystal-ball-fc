@@ -6,12 +6,13 @@ import { marked } from 'marked';
 // Fill these in once the company details are confirmed; the pages pick them up on the next deploy.
 // Anything left empty is worded around, so no [blanks] ever show on the live site.
 export const LEGAL = {
-  updated: '5 November 2026',
+  updated: '3 December 2026',
   company: 'JKK Ltd',   // Crystal Ball FC is a product of JKK Ltd
   rc: '7184906',        // CAC company registration number (certificate dated 19 October 2023)
   address: '31 Ayodele Okeowo Road, Soluyi, Gbagada, Lagos',   // registered address
   dataContact: '',      // the person who answers privacy requests, e.g. 'Dumebi Malogo'
   liabilityCap: '₦50,000',   // agreed 5 Nov 2026
+  emailProvider: '',    // the service that sends login emails, e.g. 'Resend' or 'Brevo'. Fill in once it's connected.
 };
 
 function operator(kind: 'privacy' | 'terms'): string {
@@ -28,10 +29,11 @@ function operator(kind: 'privacy' | 'terms'): string {
 }
 
 function fill(md: string, kind: 'privacy' | 'terms'): string {
-  const { company, address, dataContact, liabilityCap, updated } = LEGAL;
+  const { company, address, dataContact, liabilityCap, updated, emailProvider } = LEGAL;
   return md
     .replaceAll('{{UPDATED}}', updated)
     .replaceAll('{{OPERATOR}}', operator(kind))
+    .replaceAll('{{EMAIL_PROVIDER}}', emailProvider || 'our email delivery provider')
     .replaceAll('{{DATA_CONTACT}}', dataContact
       ? `Our data protection contact is ${dataContact}, at dee@crystalballfc.com.`
       : 'You can reach the person responsible for data protection at dee@crystalballfc.com.')

@@ -2,18 +2,19 @@
 
 Crystal Ball FC is a free football fan community at crystalballfc.com: a daily quiz, score predictions for points, polls, takes and leagues. {{OPERATOR}} This policy explains what we collect about you, why, who sees it and what you can do about it. We follow the Nigeria Data Protection Act 2023 and the rules of the Nigeria Data Protection Commission.
 
-The short version: we collect what we need to run the games, we never sell your data, your phone number is never shown to anyone, and you can download or delete your data at any time.
+The short version: we collect what we need to run the games, we never sell your data, your email address is never shown to anyone, and you can download or delete your data at any time.
 
 ### 1. What we collect
 
 | What | Examples | Where it comes from |
 | --- | --- | --- |
-| Account details | Phone number, handle, city, the club you support (optional), your confirmation that you're 18 or over | You, when you join |
+| Account details | Email address, handle, city, the club you support (optional), your confirmation that you're 18 or over | You, when you join |
+| Google sign-in details | Your name and profile picture, if you choose to sign in with Google. We only use your email address, and we never show the rest. | Google, when you sign in with it |
 | Game activity | Quiz answers and how long each took, score predictions, poll votes, points, ranks, streaks, badges, leagues you create or join | Your play on the site |
 | What you post | Votes on Cold Takes, replies in the Dressing Room, reports you make | You |
 | Device and usage | IP address, device and browser type, pages visited, approximate location from your IP, error logs | Your device, automatically |
 | Fair-play signals | Answer timings, question order, how answers match other accounts, login patterns | Your play, automatically |
-| Prize details (winners only) | Full name, ID document for age and identity checks, delivery address, phone number for data bundles | You, if you win |
+| Prize details (winners only) | Full name, ID document for age and identity checks, delivery address, phone number to confirm it's you and to send data bundles | You, if you win |
 | Your settings | Reminder choices | You |
 
 We don't collect sensitive data such as your religion, health or political views, and we ask you not to post it in replies.
@@ -32,7 +33,7 @@ We don't collect sensitive data such as your religion, health or political views
 
 ### 3. What other members can see
 
-Your handle, city, club, rank, points, badges, streak, league memberships and replies are public on the site. Leaderboards, leagues and the Oracle of the Week crowning show them. We may also feature a great call or reply in our posts and videos, credited to your handle (see the [Terms](/terms)). Your phone number, ID and address are never shown.
+Your handle, city, club, rank, points, badges, streak, league memberships and replies are public on the site. Leaderboards, leagues and the Oracle of the Week crowning show them. We may also feature a great call or reply in our posts and videos, credited to your handle (see the [Terms](/terms)). Your email address, phone number, ID and address are never shown.
 
 ### 4. Who we share it with
 
@@ -41,7 +42,8 @@ We don't sell your personal data, and we never give it to betting companies.
 We share it only with service providers who help us run the site, under contracts that limit what they can do with it:
 
 - **Hosting and database:** Vercel and Supabase
-- **Login codes by text message:** Termii
+- **Login codes by email:** {{EMAIL_PROVIDER}}
+- **Google sign-in, if you choose it:** Google. Google learns that you signed in to Crystal Ball FC, and its own privacy policy applies to your Google account.
 - **Football fixtures and results:** API-Football (this receives no personal data)
 - **Videos:** YouTube and TikTok. Their players only load when you press play, and from then on their own privacy policies apply.
 - **Prize delivery, winners only:** the courier or network that delivers your prize
