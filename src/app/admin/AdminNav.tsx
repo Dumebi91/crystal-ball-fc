@@ -10,7 +10,7 @@ export function AdminNav({ role }: { role: string }) {
     ['/admin', 'Overview'],
     ...(content ? ([['/admin/quiz', 'Know Ball'], ['/admin/poll', 'Polls'], ['/admin/takes', 'Takes & videos'], ['/admin/internationals', 'Internationals']] as [string, string][]) : []),
     ...(moderate ? ([['/admin/moderation', 'Moderation']] as [string, string][]) : []),
-    ...(role === 'admin' ? ([['/admin/members', 'Members & log']] as [string, string][]) : []),
+    ...(role === 'admin' ? ([['/admin/stats', 'Numbers'], ['/admin/members', 'Members & log']] as [string, string][]) : []),
   ];
   return (
     <nav className="adm-nav" aria-label="Admin">
