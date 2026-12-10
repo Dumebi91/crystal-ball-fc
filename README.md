@@ -23,7 +23,7 @@ The tests run the real migrations in an in-memory Postgres with a controlled clo
 
 ## Going live: one-time setup
 
-1. **Supabase** (supabase.com): create a project in the EU (Frankfurt) region. In the SQL Editor, run each file in `supabase/migrations` in order, then `supabase/seed.sql`.
+1. **Supabase** (supabase.com): create a project in the EU (Frankfurt) region. In the SQL Editor, run each file in `supabase/migrations` in order, then `supabase/seed.sql`. When a new file is added to `supabase/migrations` later, run just that file.
 2. **Sign-in (email code and Google):** members sign in with a code sent to their email, or with Google. Both come back through `/auth/callback`.
    - **Email sender:** Supabase's built-in mailer only sends 2 emails an hour, so codes go out through the Namecheap Private Email account on `crystalballfc.com`, from `login@crystalballfc.com`.
      - `login@crystalballfc.com` is an alias on the `dee@crystalballfc.com` mailbox (the Launch plan has one mailbox). Add or change it in Namecheap → Private Email → Manage. Replies to a login email arrive in the dee@ inbox.
@@ -56,6 +56,7 @@ Four roles: **member** (everyone), **steward** (reviews reported replies and fai
 
 - **Overview:** the next 14 days of content, with gaps in gold, plus open reports and flags.
 - **Know Ball:** 7 fixed slots and 3 swap slots with two versions each. Type the questions in, or paste rows from a spreadsheet. Shows the difficulty mix (3 easy, 3 medium, 2 hard, 2 home colours). A quiz locks once anyone starts it.
+- **Numbers** (admins only): weekly players against the goal, sign-ups, how many come back the next day and in their first week, Know Ball completion, leagues, and a day-by-day table. It's counted from the game's own data, so it uses no cookies and no outside analytics tool.
 - **Polls**, **Takes & videos** (schedule a take or an Oracle video with its transcript and the Oracle's call), **Moderation** and **Members & log**.
 - **Internationals:** paste FIFA's ranking (top first). During international breaks, Super Eagles games are always playable and top-20 v top-20 games switch on by themselves; switch others on to reach 6 to 8 games. Set `API_FOOTBALL_INT_LEAGUES` to the competitions to pull.
 
