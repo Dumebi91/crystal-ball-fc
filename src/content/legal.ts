@@ -12,7 +12,7 @@ export const LEGAL = {
   address: '31 Ayodele Okeowo Road, Soluyi, Gbagada, Lagos',   // registered address
   dataContact: '',      // the person who answers privacy requests, e.g. 'Dumebi Malogo'
   liabilityCap: '₦50,000',   // agreed 5 Nov 2026
-  emailProvider: '',    // the service that sends login emails, e.g. 'Resend' or 'Brevo'. Fill in once it's connected.
+  emailProvider: 'Namecheap (Private Email)',   // sends login codes from login@crystalballfc.com. Change this if the sender ever changes.
 };
 
 function operator(kind: 'privacy' | 'terms'): string {

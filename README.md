@@ -25,12 +25,14 @@ The tests run the real migrations in an in-memory Postgres with a controlled clo
 
 1. **Supabase** (supabase.com): create a project in the EU (Frankfurt) region. In the SQL Editor, run each file in `supabase/migrations` in order, then `supabase/seed.sql`.
 2. **Sign-in (email code and Google):** members sign in with a code sent to their email, or with Google. Both come back through `/auth/callback`.
-   - **Email sender:** Supabase's built-in mailer only sends 2 emails an hour, so connect your own. Create an account with an email service (Resend or Brevo both work), add `crystalballfc.com` as a sending domain and add the DNS records it gives you at Namecheap. Then Supabase → Authentication → Emails → SMTP Settings: switch on custom SMTP and paste the host, port, username and password, with sender `login@crystalballfc.com` and sender name `Crystal Ball FC`.
+   - **Email sender:** Supabase's built-in mailer only sends 2 emails an hour, so codes go out through the Namecheap Private Email account on `crystalballfc.com`, from `login@crystalballfc.com`.
+     - In Private Email, create the mailbox `login@crystalballfc.com` (a mailbox of its own, so login codes stay apart from day-to-day email). In its settings, under "Connect third-party apps", switch SMTP on and create an application password.
+     - Supabase → Authentication → Emails → SMTP Settings: switch on custom SMTP. Host `mail.privateemail.com`, port `465`, username `login@crystalballfc.com`, password the application password, sender email `login@crystalballfc.com`, sender name `Crystal Ball FC`.
+     - Then Supabase → Authentication → Rate Limits: raise the emails-per-hour limit. A paid Private Email mailbox can send 500 an hour (a trial mailbox only 20), so set it a little under that. If sign-ups ever get close to it, move to a dedicated sending service and update `emailProvider` in `src/content/legal.ts`.
    - **Email wording:** Supabase → Authentication → Emails → Templates. Paste the template below into both **Confirm signup** (a member's first email) and **Magic Link** (every email after that). Without `{{ .Token }}` the email carries a link but no code.
    - **Code settings:** Supabase → Authentication → Sign In / Providers → Email: keep it on, set the code length to 6 and the code expiry to 600 seconds (10 minutes, to match the email).
    - **Where sign-ins may return to:** Supabase → Authentication → URL Configuration: Site URL `https://www.crystalballfc.com`, and add `https://www.crystalballfc.com/**` to Redirect URLs.
    - **Google:** in Google Cloud Console, set up the consent screen (app name Crystal Ball FC, support email, publish it so anyone can sign in), then create an OAuth client of type Web application. Authorised JavaScript origin: `https://www.crystalballfc.com`. Authorised redirect URI: `https://YOUR-PROJECT.supabase.co/auth/v1/callback`. Copy the client ID and secret into Supabase → Authentication → Sign In / Providers → Google and switch it on.
-   - **After it's connected:** put the email service's name in `emailProvider` in `src/content/legal.ts`, so the Privacy Policy names it.
 
    Email template (subject: `Your Crystal Ball FC sign-in code`):
 
