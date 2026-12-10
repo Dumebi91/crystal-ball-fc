@@ -3,6 +3,7 @@ import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
+import { safeNext } from '@/lib/next';
 
 const CITIES = ['Lagos', 'Abuja', 'Port Harcourt', 'Ibadan', 'Enugu', 'Kano', 'Benin City', 'Elsewhere'];
 const ERRORS: Record<string, string> = {
@@ -14,7 +15,7 @@ const ERRORS: Record<string, string> = {
 
 function JoinForm() {
   const router = useRouter();
-  const next = useSearchParams().get('next') || '/today';
+  const next = safeNext(useSearchParams().get('next'));
   const [handle, setHandle] = useState('');
   const [city, setCity] = useState('Lagos');
   const [club, setClub] = useState('');
