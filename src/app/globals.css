@@ -55,6 +55,16 @@ nav.links a.on{color:var(--gold);background:var(--bg3)}
 .chip.gold{color:var(--gold)} .chip.cyan{color:var(--cyan)} .chip.mag{color:var(--magenta)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--magenta);display:inline-block}
 
+/* "still to play today" strip, under the header for members */
+.todo{background:var(--bg2);border-bottom:1px solid var(--line)}
+.todo .wrap{display:flex;align-items:center;gap:8px;min-height:48px;padding-block:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.todo .wrap::-webkit-scrollbar{display:none}
+.todo-label{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:4px;flex:none}
+.todo-item{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--bg3);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;flex:none}
+.todo-item:hover{border-color:var(--gold);color:var(--gold)}
+.todo-label .short{display:none}
+@media (max-width:520px){.todo-label .long{display:none} .todo-label .short{display:inline} .todo-label{letter-spacing:.1em} .todo-item{padding:0 12px}}
+
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
 .btn.primary{background:var(--gold);color:var(--midnight)}

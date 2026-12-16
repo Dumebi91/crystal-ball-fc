@@ -52,6 +52,11 @@ The tests run the real migrations in an in-memory Postgres with a controlled clo
 4. **Vercel** (vercel.com): import this GitHub repository. Add the environment variables listed in `.env.example`, with real values. Set `CRON_SECRET` to a long random string.
 5. **Domain:** Vercel → Project → Domains → add `www.crystalballfc.com` and follow the DNS instructions at your domain registrar.
 
+## Reminders
+
+- **On the site:** signed-in members see a "Still to play today" strip under the header (`src/components/StillToPlay.tsx`, rules in `src/lib/open.ts`). It lists what's open and unplayed: Know Ball, calls to make, the poll and today's Cold Take. It's hidden during Know Ball, on Today (which already lists every game), while joining and in the admin area. It reads the member's own play, so it needs no cookies and sends nothing.
+- **Off the site:** not built yet. `profiles.reminders` holds each member's choices, all off until they turn them on (Privacy s.2).
+
 ## The admin area (/admin)
 
 Four roles: **member** (everyone), **steward** (reviews reported replies and fair-play flags), **editor** (loads Know Ball, polls, takes and Oracle videos) and **admin** (everything, plus team roles and point corrections). Every admin action is logged.
