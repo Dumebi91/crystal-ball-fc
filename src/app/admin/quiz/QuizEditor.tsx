@@ -6,10 +6,11 @@ import { supabaseBrowser } from '@/lib/supabase/client';
 type Q = { slot: number; variant: number; difficulty: string; prompt: string; options: string[]; correct: number; fact: string };
 type Saved = { is_prize: boolean; prize_start: string | null; locked: boolean; players: number; questions: Q[] } | null;
 
-// 7 fixed slots and 3 swap slots (two versions each), as in the game formats deep dive.
-const LAYOUT: [number, number][] = [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 1], [8, 2], [9, 1], [9, 2], [10, 1], [10, 2]];
-const DEFAULT_LEVEL = (slot: number) => (slot <= 3 ? 'easy' : slot <= 6 ? 'medium' : slot <= 8 ? 'hard' : 'home');
-const TARGET: Record<string, number> = { easy: 3, medium: 3, hard: 2, home: 2 };
+// 5 fixed slots (2 easy, 3 medium) and 5 swap slots with two versions each (3 hard, 2 home colours).
+// The hard and home colours questions are the ones worth copying, so those are the ones that differ between members.
+const LAYOUT: [number, number][] = [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 1], [6, 2], [7, 1], [7, 2], [8, 1], [8, 2], [9, 1], [9, 2], [10, 1], [10, 2]];
+const DEFAULT_LEVEL = (slot: number) => (slot <= 2 ? 'easy' : slot <= 5 ? 'medium' : slot <= 8 ? 'hard' : 'home');
+const TARGET: Record<string, number> = { easy: 2, medium: 3, hard: 3, home: 2 };
 const LEVELS = [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard'], ['home', 'Home colours']];
 
 function blank(slot: number, variant: number): Q {
@@ -18,7 +19,7 @@ function blank(slot: number, variant: number): Q {
 
 /**
  * Paste rows straight from a spreadsheet (tab-separated). Columns:
- * slot · version (0 for slots 1-7, 1 or 2 for slots 8-10) · difficulty · question · A · B · C · D · right answer (A-D) · fact
+ * slot · version (0 for slots 1-5, 1 or 2 for slots 6-10) · difficulty · question · A · B · C · D · right answer (A-D) · fact
  * Header rows are skipped.
  */
 function parseSheet(text: string): { rows: Q[]; problems: string[] } {
@@ -106,7 +107,7 @@ export function QuizEditor({ date, saved }: { date: string; saved: Saved }) {
         <details className="card">
           <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Paste from a spreadsheet</summary>
           <div className="stack" style={{ marginTop: 12 }}>
-            <p className="cap">Copy the rows from your sheet and paste them here. Columns: slot · version (0 for slots 1–7, 1 or 2 for slots 8–10) · difficulty · question · A · B · C · D · right answer (A–D) · fact.</p>
+            <p className="cap">Copy the rows from your sheet and paste them here. Columns: slot · version (0 for slots 1–5, 1 or 2 for slots 6–10) · difficulty · question · A · B · C · D · right answer (A–D) · fact.</p>
             <textarea className="input" rows={6} value={paste} onChange={(e) => setPaste(e.target.value)} aria-label="Pasted rows" />
             <button className="btn ghost sm" style={{ alignSelf: 'flex-start' }} onClick={applyPaste} disabled={!paste.trim()}>Fill the questions</button>
           </div>

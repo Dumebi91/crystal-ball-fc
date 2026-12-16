@@ -13,7 +13,7 @@ async function seedCalendar() {
   `);
 }
 
-// A quiz with 7 fixed slots and 3 swap slots (two versions each). The right answer is never option 0,
+// A quiz with 5 fixed slots and 5 swap slots (two versions each), the layout the admin area builds. The right answer is never option 0,
 // so a member's shuffled options can be checked against the stored order.
 async function seedQuiz(date: string, opts: { prize?: boolean } = {}) {
   const quizId = await db.one<number>(
@@ -24,12 +24,12 @@ async function seedQuiz(date: string, opts: { prize?: boolean } = {}) {
     [date, !!opts.prize],
   );
   for (let slot = 1; slot <= 10; slot++) {
-    const variants = slot >= 8 ? [1, 2] : [0];
+    const variants = slot >= 6 ? [1, 2] : [0];
     for (const v of variants) {
       await db.pg.query(
         `insert into public.kb_questions (quiz_id, slot, variant, difficulty, prompt, options, correct, fact)
          values ($1, $2, $3, $4, $5, $6, $7, 'fact')`,
-        [quizId, slot, v, slot <= 3 ? 'easy' : slot <= 6 ? 'medium' : slot <= 8 ? 'hard' : 'home',
+        [quizId, slot, v, slot <= 2 ? 'easy' : slot <= 5 ? 'medium' : slot <= 8 ? 'hard' : 'home',
          `Q${slot}v${v}`, [`A${slot}`, `B${slot}`, `C${slot}`, `D${slot}`], 1 + (slot % 3)],
       );
     }
