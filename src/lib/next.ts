@@ -9,3 +9,11 @@ export function safeNext(next: string | null | undefined, fallback = '/today'): 
 export function looksLikeEmail(input: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.trim());
 }
+
+/** What a member sees when the database turns away a throwaway email address (see the signup_guard migration). */
+export const THROWAWAY_MESSAGE = "Please use your everyday email address. Temporary email addresses can't join.";
+
+/** True when a sign-in error is the database's throwaway-email refusal. */
+export function isThrowawayError(message: string | null | undefined): boolean {
+  return !!message && message.includes('throwaway_email');
+}

@@ -9,6 +9,7 @@ const AUTH_STUB = `
   create role anon nologin;
   create role authenticated nologin;
   create role service_role nologin;
+  create role supabase_auth_admin nologin;
   create schema auth;
   create table auth.users (id uuid primary key, phone text);
   create function auth.uid() returns uuid language sql stable as

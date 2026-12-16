@@ -2,7 +2,7 @@
 import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
-import { looksLikeEmail, safeNext } from '@/lib/next';
+import { isThrowawayError, looksLikeEmail, safeNext, THROWAWAY_MESSAGE } from '@/lib/next';
 
 function LoginForm() {
   const router = useRouter();
@@ -13,7 +13,8 @@ function LoginForm() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
-  const [error, setError] = useState(params.get('error') ? "That sign-in didn't finish. Please try again." : '');
+  const [error, setError] = useState(
+    params.get('error') === 'email' ? THROWAWAY_MESSAGE : params.get('error') ? "That sign-in didn't finish. Please try again." : '');
   const supabase = supabaseBrowser();
 
   // Google and the link in the login email both come back through /auth/callback.
@@ -28,8 +29,8 @@ function LoginForm() {
   async function sendCode(address: string): Promise<boolean> {
     const { error } = await supabase.auth.signInWithOtp({ email: address, options: { shouldCreateUser: true, emailRedirectTo: callback() } });
     if (!error) return true;
-    setError(error.status === 429
-      ? "You've asked for a few codes in a row. Wait a minute, then try again."
+    setError(isThrowawayError(error.message) ? THROWAWAY_MESSAGE
+      : error.status === 429 ? "You've asked for a few codes in a row. Wait a minute, then try again."
       : "We couldn't send a code. Check the address and try again.");
     return false;
   }
