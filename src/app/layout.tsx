@@ -10,6 +10,7 @@ import '@fontsource/poppins/700.css';
 import './globals.css';
 import { getMe } from '@/lib/session';
 import { NavLinks, TabBar } from '@/components/TabBar';
+import { StillToPlay } from '@/components/StillToPlay';
 
 
 export const metadata: Metadata = {
@@ -47,6 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
           </div>
         </header>
+        {me ? <StillToPlay /> : null}
         <main id="main">{children}</main>
         <footer className="foot">
           <div className="wrap">
