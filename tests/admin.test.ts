@@ -8,8 +8,10 @@ const question = (slot: number, variant = 0, difficulty = 'easy') => ({
   slot, variant, difficulty, prompt: `Question ${slot}.${variant}`, options: ['A', 'B', 'C', 'D'], correct: 2, fact: 'A fact.',
 });
 const fullQuiz = () => [
-  ...[1, 2, 3, 4, 5, 6, 7].map((s) => question(s)),
-  ...[8, 9, 10].flatMap((s) => [question(s, 1, 'home'), question(s, 2, 'home')]),
+  ...[1, 2].map((s) => question(s)),
+  ...[3, 4, 5].map((s) => question(s, 0, 'medium')),
+  ...[6, 7, 8].flatMap((s) => [question(s, 1, 'hard'), question(s, 2, 'hard')]),
+  ...[9, 10].flatMap((s) => [question(s, 1, 'home'), question(s, 2, 'home')]),
 ];
 
 beforeAll(async () => {
@@ -64,7 +66,7 @@ describe('loading Know Ball', () => {
 
     await db.one(`select public.admin_save_quiz('2026-11-07', $1::jsonb)`, [JSON.stringify(fullQuiz())]);
     const saved = await db.one<any>(`select public.admin_get_quiz('2026-11-07')`);
-    expect(saved.questions).toHaveLength(13);
+    expect(saved.questions).toHaveLength(15);
     expect(saved.locked).toBe(false);
 
     const edited = fullQuiz(); edited[0].prompt = 'A better question 1';

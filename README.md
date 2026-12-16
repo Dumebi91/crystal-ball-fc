@@ -7,7 +7,7 @@ Built with Next.js (hosted on Vercel) and Supabase (database and sign-in by emai
 ## How it's put together
 
 - **Every rule that decides points lives in the database** (`supabase/migrations`). Members' phones only ask the database to do things; they can't change a score, a clock or a lock.
-- **Know Ball's clock is kept by the server.** It starts when a question is served and stops when it's answered. Reloading, pausing or changing the phone's time changes nothing. Each member gets their own question order, their own option order and different questions in the three swap slots.
+- **Know Ball's clock is kept by the server.** It starts when a question is served and stops when it's answered. Reloading, pausing or changing the phone's time changes nothing. Each member gets their own question order, their own option order and different questions in the five swap slots.
 - **Call It locks at kick-off** in the database. Games are scored from the score at the end of normal time: 10 for the exact score, 3 for the right result. Corrected results are re-scored automatically; postponed games score nothing.
 - **A scheduled job** (`/api/cron/sync`, every 10 minutes) pulls fixtures and results, scores finished games, sets each matchweek's crowning time (noon WAT the day after its last game) and crowns the Oracle of the Week.
 - **Privacy:** email addresses stay in Supabase's auth system and are never readable by the site. Members can download their data and delete their account from the Me page. Fonts are bundled, so nothing goes to Google unless a member chooses Google sign-in.
@@ -56,7 +56,7 @@ The tests run the real migrations in an in-memory Postgres with a controlled clo
 Four roles: **member** (everyone), **steward** (reviews reported replies and fair-play flags), **editor** (loads Know Ball, polls, takes and Oracle videos) and **admin** (everything, plus team roles and point corrections). Every admin action is logged.
 
 - **Overview:** the next 14 days of content, with gaps in gold, plus open reports and flags.
-- **Know Ball:** 7 fixed slots and 3 swap slots with two versions each. Type the questions in, or paste rows from a spreadsheet. Shows the difficulty mix (3 easy, 3 medium, 2 hard, 2 home colours). A quiz locks once anyone starts it.
+- **Know Ball:** 5 fixed slots (2 easy, 3 medium) and 5 swap slots with two versions each (3 hard, 2 home colours), so 15 questions a day. Type the questions in, or paste rows from a spreadsheet. Shows the difficulty mix (2 easy, 3 medium, 3 hard, 2 home colours). A quiz locks once anyone starts it.
 - **Numbers** (admins only): weekly players against the goal, sign-ups, how many come back the next day and in their first week, Know Ball completion, leagues, and a day-by-day table. It's counted from the game's own data, so it uses no cookies and no outside analytics tool.
 - **Polls**, **Takes & videos** (schedule a take or an Oracle video with its transcript and the Oracle's call), **Moderation** and **Members & log**.
 - **Internationals:** paste FIFA's ranking (top first). During international breaks, Super Eagles games are always playable and top-20 v top-20 games switch on by themselves; switch others on to reach 6 to 8 games. Set `API_FOOTBALL_INT_LEAGUES` to the competitions to pull.
